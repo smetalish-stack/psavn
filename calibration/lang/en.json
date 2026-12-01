@@ -166,6 +166,9 @@
     "back": "← Back to psavn.com",
     "error_empty": "Please enter your username and password.",
     "error_failed": "Login failed.",
-    "error_server": "Unable to connect to server. Please try again later."
+    "error_server": "Unable to connect to server. Please try again later.",
+    "dest": "Calibration · Equipment management",
+    "dest_subtitle": "After signing in, you will be taken to the calibration management screen.",
+    "help": "If you don't have an account or forgot your password, please contact the administrator."
   }
 }
