@@ -71,8 +71,14 @@
   }
   .lang-btn.active { background: #fff; color: #1c2a5c; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
+  .dest {
+    display: inline-block; margin-bottom: 16px;
+    padding: 6px 12px; border-radius: 999px;
+    background: #e6ecfb; color: #2c3f8f;
+    font-size: 14px; font-weight: 700;
+  }
   .title { font-size: 40px; font-weight: 800; color: #111827; letter-spacing: -.5px; }
-  .subtitle { font-size: 19px; color: #6b7280; margin-top: 14px; margin-bottom: 40px; }
+  .subtitle { font-size: 19px; color: #6b7280; margin-top: 14px; margin-bottom: 40px; line-height: 1.5; }
 
   .form-group { margin-bottom: 30px; }
   .form-group label {
@@ -170,6 +176,7 @@
   </div>
 
   <div class="card">
+    <div class="dest" id="login-dest">HRIS · 인사·근태·급여</div>
     <div class="title" id="login-title">로그인</div>
     <div class="subtitle" id="login-subtitle">Đăng nhập</div>
 
@@ -197,7 +204,28 @@
   const NEXT_PAGES = { 'ot-request': '/ot-request.html', 'ot-admin': '/ot-admin.html', 'milk': '/milk.html', 'leave-request': '/leave-request.html', 'leave-admin': '/leave-admin.html', 'vehicle-request': '/vehicle-request.html' };
   // 역할별 첫 화면: admin = HRIS, staff = 잔업신청서, milk = 우유 불출 대장(전용 계정)
   const homeOf = role => role === 'admin' ? '/admin.html' : role === 'staff' ? '/ot-request.html' : role === 'milk' ? '/milk.html' : '/dashboard.html';
-  const nextPage = NEXT_PAGES[new URLSearchParams(location.search).get('next')] || null;
+  const nextKey  = new URLSearchParams(location.search).get('next');
+  const nextPage = NEXT_PAGES[nextKey] || null;
+
+  // 포털에서 어느 버튼으로 들어왔는지에 따라 오른쪽 문구를 바꾼다
+  // tag: 제목 위 표시, to: "로그인 후 ○○(으)로 이동합니다"의 ○○
+  const DEST = {
+    '':                { ko: { tag: 'HRIS · 인사·근태·급여', to: 'HRIS' },
+                         vi: { tag: 'HRIS · Nhân sự·Chấm công·Lương', to: 'HRIS' } },
+    'ot-request':      { ko: { tag: '신청서 · 잔업 신청',     to: '잔업 신청서' },
+                         vi: { tag: 'Đơn · Đăng ký tăng ca',    to: 'đơn đăng ký tăng ca' } },
+    'leave-request':   { ko: { tag: '신청서 · 휴가·조퇴 신청', to: '휴가·조퇴 신청서' },
+                         vi: { tag: 'Đơn · Xin nghỉ phép·về sớm', to: 'đơn xin nghỉ phép·về sớm' } },
+    'vehicle-request': { ko: { tag: '신청서 · 차량 신청',     to: '차량 신청서' },
+                         vi: { tag: 'Đơn · Đăng ký xe',         to: 'đơn đăng ký xe' } },
+    'ot-admin':        { ko: { tag: '관리 · 잔업 관리',       to: '잔업 관리' },
+                         vi: { tag: 'Quản lý · Tăng ca',        to: 'trang quản lý tăng ca' } },
+    'leave-admin':     { ko: { tag: '관리 · 휴가 관리',       to: '휴가 관리' },
+                         vi: { tag: 'Quản lý · Nghỉ phép',      to: 'trang quản lý nghỉ phép' } },
+    'milk':            { ko: { tag: '우유 불출 대장',          to: '우유 불출 대장' },
+                         vi: { tag: 'Sổ cấp phát sữa',          to: 'sổ cấp phát sữa' } },
+  };
+  const dest = DEST[nextPage ? nextKey : ''];
 
   const LOGIN_LANG = {
     ko: {
@@ -244,7 +272,11 @@
     const btnLogin = document.getElementById('btn-login');
     document.documentElement.lang = currentLang === 'ko' ? 'ko' : 'vi';
     document.getElementById('login-title').textContent         = l.title;
-    document.getElementById('login-subtitle').textContent      = l.subtitle;
+    const d = dest[currentLang] || dest.ko;
+    document.getElementById('login-dest').textContent          = d.tag;
+    document.getElementById('login-subtitle').textContent      = currentLang === 'vi'
+      ? 'Sau khi đăng nhập, bạn sẽ được chuyển đến ' + d.to + '.'
+      : '로그인 후 ' + d.to + ' 화면으로 이동합니다.';
     document.getElementById('login-help').textContent          = l.help;
     document.getElementById('label-email').textContent         = l.labelEmail;
     document.getElementById('label-password').textContent      = l.labelPassword;
