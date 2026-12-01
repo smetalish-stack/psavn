@@ -11,118 +11,184 @@
   body {
     min-height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 50%, #1a8fe3 100%);
-    font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
+    background: #f5f8fb;
+    font-family: 'Segoe UI', 'Noto Sans KR', -apple-system, sans-serif;
+    color: #111827;
   }
 
-  .card {
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    padding: 48px 40px 40px;
-    width: 100%;
-    max-width: 400px;
+  /* ── 좌측 브랜드 패널 */
+  .brand {
+    flex: 1 1 50%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 72px 84px 64px;
+    color: #fff;
+    background:
+      radial-gradient(ellipse 50% 40% at 68% 22%, rgba(64, 92, 170, .45), transparent 70%),
+      linear-gradient(170deg, #1c2a5c 0%, #1e2f66 45%, #1a2556 100%);
+  }
+  .brand-logo { display: flex; align-items: center; gap: 16px; }
+  .brand-mark {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: #fff; color: #1c2a5c;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-mark svg { width: 28px; height: 28px; }
+  .brand-name { font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
+
+  .brand-copy .eyebrow {
+    font-size: 18px; font-weight: 700; letter-spacing: 1px;
+    color: #8fb0ff; margin-bottom: 22px;
+  }
+  .brand-copy h2 {
+    font-size: 60px; line-height: 1.32; font-weight: 800; letter-spacing: -1px;
+  }
+  .brand-copy .desc-ko { margin-top: 30px; font-size: 22px; font-weight: 700; }
+  .brand-copy .desc-vi { margin-top: 14px; font-size: 17px; color: rgba(255,255,255,.6); }
+  .brand-foot { font-size: 15px; color: rgba(255,255,255,.5); }
+
+  /* ── 우측 폼 패널 */
+  .panel {
+    flex: 1 1 50%;
     position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 64px 24px;
   }
+  .card { width: 100%; max-width: 580px; }
 
+  /* 언어 토글 */
   .lang-toggle {
-    position: absolute;
-    top: 16px; right: 16px;
+    position: absolute; top: 24px; right: 24px;
     display: flex; gap: 4px;
+    background: #e9eef5; border-radius: 8px; padding: 3px;
   }
   .lang-btn {
-    padding: 4px 10px;
-    border-radius: 6px;
+    padding: 5px 12px;
+    border-radius: 6px; border: none;
     font-size: 12px; font-weight: 600;
-    cursor: pointer; border: 1.5px solid #d1d5db;
-    background: #f9fafb; color: #6b7280;
+    cursor: pointer;
+    background: transparent; color: #64748b;
     transition: all .15s;
   }
-  .lang-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
-  .lang-btn:hover:not(.active) { background: #f3f4f6; color: #374151; }
+  .lang-btn.active { background: #fff; color: #1c2a5c; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-  .logo { text-align: center; margin-bottom: 32px; }
-  .logo-icon {
-    width: 60px; height: 60px;
-    background: linear-gradient(135deg, #1e3a5f, #1a8fe3);
-    border-radius: 16px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 28px; margin-bottom: 12px;
-  }
-  .logo h1 { font-size: 22px; color: #1e3a5f; font-weight: 700; }
-  .logo p  { font-size: 13px; color: #6b7280; margin-top: 4px; }
+  .title { font-size: 40px; font-weight: 800; color: #111827; letter-spacing: -.5px; }
+  .subtitle { font-size: 19px; color: #6b7280; margin-top: 14px; margin-bottom: 40px; }
 
-  .form-group { margin-bottom: 18px; }
+  .form-group { margin-bottom: 30px; }
   .form-group label {
-    display: block; font-size: 13px; font-weight: 600;
-    color: #374151; margin-bottom: 6px;
+    display: block; font-size: 18px; font-weight: 700;
+    color: #1f2937; margin-bottom: 12px;
   }
+  .form-group label .req { color: #dc2626; margin-left: 4px; }
   .form-group input {
-    width: 100%; padding: 11px 14px;
-    border: 1.5px solid #d1d5db; border-radius: 8px;
-    font-size: 15px; color: #111827;
-    transition: border-color .2s, box-shadow .2s;
+    width: 100%; height: 66px; padding: 0 20px;
+    background: #eef3fc;
+    border: 1.5px solid #dde5f2; border-radius: 10px;
+    font-size: 18px; color: #111827;
+    transition: border-color .2s, box-shadow .2s, background .2s;
     outline: none;
   }
+  .form-group input::placeholder { color: #9aa6b8; }
   .form-group input:focus {
-    border-color: #1a8fe3;
-    box-shadow: 0 0 0 3px rgba(26,143,227,.15);
+    border-color: #4a63c6;
+    box-shadow: 0 0 0 3px rgba(74,99,198,.15);
   }
 
   .btn-login {
-    width: 100%; padding: 13px;
-    background: linear-gradient(135deg, #1e3a5f, #1a8fe3);
-    color: #fff; border: none; border-radius: 8px;
-    font-size: 16px; font-weight: 600; cursor: pointer;
-    transition: opacity .2s, transform .1s;
-    margin-top: 8px;
+    width: 100%; height: 72px;
+    background: #1b2450;
+    color: #fff; border: none; border-radius: 10px;
+    font-size: 19px; font-weight: 700; cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-top: 4px;
   }
-  .btn-login:hover   { opacity: .92; }
-  .btn-login:active  { transform: scale(.98); }
+  .btn-login:hover   { background: #243066; }
+  .btn-login:active  { transform: scale(.99); }
   .btn-login:disabled { opacity: .6; cursor: not-allowed; }
 
   .error-msg {
     background: #fef2f2; border: 1px solid #fecaca;
     color: #dc2626; border-radius: 8px;
-    padding: 10px 14px; font-size: 13px;
-    margin-top: 14px; display: none;
+    padding: 12px 16px; font-size: 15px;
+    margin-top: 16px; display: none;
   }
   .error-msg.show { display: block; }
 
-  .footer { text-align: center; margin-top: 24px; color: #9ca3af; font-size: 12px; }
+  .help { margin-top: 48px; text-align: center; color: #6b7280; font-size: 17px; }
+
+  /* ── 중간 화면: 크기 축소 */
+  @media (max-width: 1280px) {
+    .brand { padding: 56px 52px 48px; }
+    .brand-copy h2 { font-size: 46px; }
+    .brand-copy .desc-ko { font-size: 19px; }
+    .brand-copy .desc-vi { font-size: 15px; }
+    .card { max-width: 440px; }
+    .title { font-size: 32px; }
+    .subtitle { font-size: 16px; margin-bottom: 32px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { font-size: 15px; margin-bottom: 8px; }
+    .form-group input { height: 52px; font-size: 16px; padding: 0 16px; }
+    .btn-login { height: 56px; font-size: 16px; }
+    .help { margin-top: 32px; font-size: 14px; }
+  }
+
+  /* ── 모바일: 브랜드 패널 숨김 */
+  @media (max-width: 860px) {
+    .brand { display: none; }
+    .panel { padding: 72px 16px 40px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="card">
+<aside class="brand">
+  <div class="brand-logo">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="7" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/>
+        <path d="M16 4.2a3.5 3.5 0 0 1 0 6.6"/><path d="M18 13.8c2.1.8 3.5 3 3.5 5.7"/>
+      </svg>
+    </div>
+    <div class="brand-name">PSAVN HRIS</div>
+  </div>
+
+  <div class="brand-copy">
+    <div class="eyebrow">PSAVN · 인사관리 시스템</div>
+    <h2>인사 업무를<br>한 곳에서 한눈에</h2>
+    <p class="desc-ko">출퇴근 · 연차 · 잔업 · 급여 · 조직도를 하나의 화면에서.</p>
+    <p class="desc-vi">Chấm công, nghỉ phép, tăng ca, tiền lương và sơ đồ tổ chức – trong một hệ thống.</p>
+  </div>
+
+  <div class="brand-foot">사내 전용 · © 2025 SANICO VINA. All rights reserved.</div>
+</aside>
+
+<main class="panel">
+  <!-- 언어 토글 -->
   <div class="lang-toggle">
-    <button class="lang-btn active" id="btn-lang-ko" onclick="setLang('ko')">🇰🇷 KO</button>
-    <button class="lang-btn"        id="btn-lang-vi" onclick="setLang('vi')">🇻🇳 VI</button>
+    <button class="lang-btn active" id="btn-lang-ko" onclick="setLang('ko')">한국어</button>
+    <button class="lang-btn"        id="btn-lang-vi" onclick="setLang('vi')">Tiếng Việt</button>
   </div>
 
-  <div class="logo">
-    <div class="logo-icon">🏢</div>
-    <h1>HRIS</h1>
-    <p id="login-subtitle">Human Resource Information System</p>
+  <div class="card">
+    <div class="title" id="login-title">로그인</div>
+    <div class="subtitle" id="login-subtitle">Đăng nhập</div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email"><span id="label-email">이메일</span><span class="req">*</span></label>
+        <input type="email" id="email" placeholder="이메일을 입력하세요" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="password"><span id="label-password">비밀번호</span><span class="req">*</span></label>
+        <input type="password" id="password" placeholder="비밀번호를 입력하세요" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-login" id="btn-login">로그인</button>
+      <div class="error-msg" id="error-msg"></div>
+    </form>
+
+    <div class="help" id="login-help">계정이 없거나 비밀번호를 잊었으면 관리자에게 문의하세요.</div>
   </div>
-
-  <form id="login-form">
-    <div class="form-group">
-      <label for="email" id="label-email">이메일</label>
-      <input type="email" id="email" placeholder="이메일을 입력하세요" required autocomplete="email">
-    </div>
-    <div class="form-group">
-      <label for="password" id="label-password">비밀번호</label>
-      <input type="password" id="password" placeholder="비밀번호를 입력하세요" required autocomplete="current-password">
-    </div>
-    <button type="submit" class="btn-login" id="btn-login">로그인</button>
-    <div class="error-msg" id="error-msg"></div>
-  </form>
-
-  <div class="footer">© 2025 SANICO VINA. All rights reserved.</div>
-</div>
+</main>
 
 <script>
   const RAILWAY_URL = 'https://hris-production-ec7b.up.railway.app';
@@ -135,7 +201,9 @@
 
   const LOGIN_LANG = {
     ko: {
-      subtitle:            'Human Resource Information System',
+      title:               '로그인',
+      subtitle:            'Đăng nhập',
+      help:                '계정이 없거나 비밀번호를 잊었으면 관리자에게 문의하세요.',
       labelEmail:          '이메일',
       labelPassword:       '비밀번호',
       placeholderEmail:    '이메일을 입력하세요',
@@ -147,7 +215,9 @@
       errDefault:          '로그인 실패',
     },
     vi: {
-      subtitle:            'Hệ thống quản lý nhân sự',
+      title:               'Đăng nhập',
+      subtitle:            '로그인',
+      help:                'Nếu chưa có tài khoản hoặc quên mật khẩu, vui lòng liên hệ quản trị viên.',
       labelEmail:          'Email',
       labelPassword:       'Mật khẩu',
       placeholderEmail:    'Nhập địa chỉ email',
@@ -160,11 +230,12 @@
     }
   };
 
-  let currentLang = localStorage.getItem('lang') || 'ko';
+  let currentLang = 'ko';
+  try { currentLang = localStorage.getItem('lang') || 'ko'; } catch (e) {}
 
   function setLang(lang) {
     currentLang = lang;
-    localStorage.setItem('lang', lang);
+    try { localStorage.setItem('lang', lang); } catch (e) {}
     applyLoginLang();
   }
 
@@ -172,7 +243,9 @@
     const l = LOGIN_LANG[currentLang] || LOGIN_LANG.ko;
     const btnLogin = document.getElementById('btn-login');
     document.documentElement.lang = currentLang === 'ko' ? 'ko' : 'vi';
+    document.getElementById('login-title').textContent         = l.title;
     document.getElementById('login-subtitle').textContent      = l.subtitle;
+    document.getElementById('login-help').textContent          = l.help;
     document.getElementById('label-email').textContent         = l.labelEmail;
     document.getElementById('label-password').textContent      = l.labelPassword;
     document.getElementById('email').placeholder               = l.placeholderEmail;
