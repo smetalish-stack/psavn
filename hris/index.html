@@ -159,10 +159,10 @@
   </div>
 
   <div class="brand-copy">
-    <div class="eyebrow">PSAVN · 인사관리 시스템</div>
-    <h2>인사 업무를<br>한 곳에서 한눈에</h2>
-    <p class="desc-ko">출퇴근 · 연차 · 잔업 · 급여 · 조직도를 하나의 화면에서.</p>
-    <p class="desc-vi">Chấm công, nghỉ phép, tăng ca, tiền lương và sơ đồ tổ chức – trong một hệ thống.</p>
+    <div class="eyebrow" id="brand-eyebrow">PSAVN · 인사관리 시스템</div>
+    <h2 id="brand-title">인사 업무를<br>한 곳에서 한눈에</h2>
+    <p class="desc-ko" id="brand-desc-ko">출퇴근 · 연차 · 잔업 · 급여 · 조직도를 하나의 화면에서.</p>
+    <p class="desc-vi" id="brand-desc-vi">Chấm công, nghỉ phép, tăng ca, tiền lương và sơ đồ tổ chức – trong một hệ thống.</p>
   </div>
 
   <div class="brand-foot">사내 전용 · © 2025 SANICO VINA. All rights reserved.</div>
@@ -226,6 +226,32 @@
                          vi: { tag: 'Sổ cấp phát sữa',          to: 'sổ cấp phát sữa' } },
   };
   const dest = DEST[nextPage ? nextKey : ''];
+
+  // 왼쪽 브랜드 문구: 신청서(잔업·휴가·차량)와 그 관리 화면, 우유 대장은 각자 문구로 바꾼다
+  // (HRIS로 들어오면 HTML에 적힌 기본 문구 그대로)
+  const BRAND_REQUEST = {
+    eyebrow: 'PSAVN · 신청서 · 결재',
+    title:   '신청부터 결재까지<br>한 곳에서 간편하게',
+    descKo:  '잔업 · 휴가 · 조퇴 · 차량 신청서를 작성하고 부서장 · 공장장 이메일 결재까지.',
+    descVi:  'Lập đơn tăng ca, nghỉ phép, về sớm, đăng ký xe và phê duyệt qua email của trưởng bộ phận, giám đốc nhà máy.',
+  };
+  const BRAND = {
+    'ot-request': BRAND_REQUEST, 'leave-request': BRAND_REQUEST, 'vehicle-request': BRAND_REQUEST,
+    'ot-admin': BRAND_REQUEST,   'leave-admin': BRAND_REQUEST,
+    'milk': {
+      eyebrow: 'PSAVN · 우유 불출',
+      title:   '우유 불출 기록을<br>한 곳에서 간편하게',
+      descKo:  '날짜별 우유 불출 내역을 기록하고 확인합니다.',
+      descVi:  'Ghi nhận và tra cứu việc cấp phát sữa theo ngày.',
+    },
+  };
+  const brand = nextPage ? BRAND[nextKey] : null;
+  if (brand) {
+    document.getElementById('brand-eyebrow').textContent = brand.eyebrow;
+    document.getElementById('brand-title').innerHTML     = brand.title;
+    document.getElementById('brand-desc-ko').textContent = brand.descKo;
+    document.getElementById('brand-desc-vi').textContent = brand.descVi;
+  }
 
   const LOGIN_LANG = {
     ko: {
