@@ -26,7 +26,10 @@
     "error_locked": "Too many attempts. Please try again in 10 minutes.",
     "error_server": "Cannot reach the server.",
     "session_expired": "Your session has expired. Please sign in again.",
-    "back": "← Back to psavn.com"
+    "back": "← Back to psavn.com",
+    "dest": "QMS · Standard documents",
+    "dest_subtitle": "After signing in, you will be taken to the standard document control screen.",
+    "help": "If you don't have an account or forgot your password, please contact the administrator."
   },
   "filter": {
     "type": "Type",
