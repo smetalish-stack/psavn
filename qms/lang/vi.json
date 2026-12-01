@@ -26,7 +26,10 @@
     "error_locked": "Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau 10 phút.",
     "error_server": "Không thể kết nối đến máy chủ.",
     "session_expired": "Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.",
-    "back": "← Quay lại psavn.com"
+    "back": "← Quay lại psavn.com",
+    "dest": "QMS · Tài liệu tiêu chuẩn",
+    "dest_subtitle": "Sau khi đăng nhập, bạn sẽ được chuyển đến trang quản lý tài liệu tiêu chuẩn.",
+    "help": "Nếu chưa có tài khoản hoặc quên mật khẩu, vui lòng liên hệ quản trị viên."
   },
   "filter": {
     "type": "Phân loại",

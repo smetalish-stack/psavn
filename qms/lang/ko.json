@@ -26,7 +26,10 @@
     "error_locked": "로그인 시도가 너무 많습니다. 10분 후 다시 시도하세요.",
     "error_server": "서버에 연결할 수 없습니다.",
     "session_expired": "세션이 만료되었습니다. 다시 로그인하세요.",
-    "back": "← psavn.com 으로 돌아가기"
+    "back": "← psavn.com 으로 돌아가기",
+    "dest": "QMS · 표준문서 관리",
+    "dest_subtitle": "로그인 후 표준문서 관리 화면으로 이동합니다.",
+    "help": "계정이 없거나 비밀번호를 잊었으면 관리자에게 문의하세요."
   },
   "filter": {
     "type": "구분",
